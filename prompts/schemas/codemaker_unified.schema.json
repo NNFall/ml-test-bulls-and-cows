@@ -1,0 +1,33 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodeMakerUnified",
+  "description": "Один формат для двух задач CodeMaker: либо выдать secret, либо оценить bulls/cows.",
+  "type": "object",
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": ["secret"],
+      "properties": {
+        "secret": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{3}$"
+        }
+      }
+    },
+    {
+      "required": ["bulls", "cows"],
+      "properties": {
+        "bulls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "cows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+﻿.env
+__pycache__/
+*.pyc
+archive_logs/
+
+# Keep only final logs for submission
+logs/*
+!logs/submission/
+!logs/submission/*.txt

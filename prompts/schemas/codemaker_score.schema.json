@@ -1,0 +1,19 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodeMakerScore",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bulls", "cows"],
+  "properties": {
+    "bulls": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "cows": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    }
+  }
+}
