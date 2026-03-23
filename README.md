@@ -14,7 +14,7 @@
   - `local` (без API, для отладки и воспроизводимых тестов),
   - `yandex` (OpenAI-compatible API для Yandex AI Studio).
 - Подготовлены промты и JSON-схемы для обоих агентов.
-- Есть примеры логов 3 игр (`logs/samples/*.txt`).
+- Есть финальные логи 3 игр (`logs/submission/*.txt`).
 
 ## Структура проекта
 
@@ -28,7 +28,6 @@
 - `logs/submission/` — финальные 3 лога для сдачи (`game_1.txt`, `game_2.txt`, `game_3.txt`).
 - `archive_logs/` — архив старых тестовых логов.
 - `report.md` — краткий отчет.
-- `YANDEX_SETUP_RU.md` — подробная пошаговая настройка Yandex Cloud/AI Studio.
 
 ## Требования
 
@@ -51,16 +50,15 @@ python main.py --provider local --games 3 --max-turns 0 --logs-dir logs/samples 
 
 ### 2) Yandex AI Studio режим
 
-1. Пройди подробный чеклист из `YANDEX_SETUP_RU.md`.
-2. Создай 2 агента в Yandex AI Studio:
+1. Создай 2 агента в Yandex AI Studio:
    - `CodeMaker`:
      - инструкция: `prompts/codemaker_prompt.md`
      - схема: `prompts/schemas/codemaker_unified.schema.json` (одна схема для двух типов ответа)
    - `CodeBreaker`:
      - инструкция: `prompts/codebreaker_prompt.md`
      - схема: `prompts/schemas/codebreaker_guess.schema.json`
-3. Настрой переменные окружения (см. `.env.example`).
-4. Запусти:
+2. Настрой переменные окружения (см. `.env.example`).
+3. Запусти:
 
 ```bash
 python main.py --provider yandex --games 3 --max-turns 0 --logs-dir logs --save-prefix yandex_game
